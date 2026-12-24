@@ -890,7 +890,7 @@
 .hero-area {
   display: grid;
   place-items: center;
-  min-height: calc(100svh - var(--header-height, 90px) - 24px);
+  min-height: calc(100svh - var(--header-height, 90px) - 90px);
   margin: 0;
   padding: 35px 0;
 }
@@ -942,8 +942,6 @@
       <span class="line second">HE<span class="art-a">A</span>TH</span>
     </h1>
   </section>
-</div>
-
 </div><!-- end hero-area -->
     
 
@@ -1060,59 +1058,32 @@
      aria-label="Nathanael Heath on Spotify">
     Nathanael Heath
 
+<footer>
+  <a class="footer-name"
+     href="https://open.spotify.com/user/thatboinathan"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Nathanael Heath on Spotify">
+    Nathanael Heath
+  </a>
 </footer>
-  </div>
 
-</script>
+</div><!-- end page -->
+
 <script>
-(() => {
-  const previous = document.getElementById("assignments-prev");
-  const next = document.getElementById("assignments-next");
-  const label = document.getElementById("assignment-page-label");
-  const sets = pages.querySelectorAll(".assignment-set");
+  const header = document.querySelector(".site-header");
 
-  let current = 0;
-
-  function updateControls() {
-    previous.disabled = current === 0;
-    next.disabled = current === sets.length - 1;
-
-    label.textContent = current === 0
-      ? "Weeks 1–6"
-      : "Weeks 7–12";
+  function updateHeaderHeight() {
+    document.documentElement.style.setProperty(
+      "--header-height",
+      `${header.getBoundingClientRect().height}px`
+    );
   }
 
-  function moveTo(index) {
-    current = Math.max(0, Math.min(index, sets.length - 1));
-
-    pages.scrollTo({
-      left: current * pages.clientWidth,
-      behavior: window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches ? "auto" : "smooth"
-    });
-
-    updateControls();
-  }
-
-  previous.addEventListener("click", () => moveTo(current - 1));
-  next.addEventListener("click", () => moveTo(current + 1));
-
-  pages.addEventListener("scroll", () => {
-    current = Math.round(pages.scrollLeft / pages.clientWidth);
-    updateControls();
-  }, { passive: true });
-
-  updateControls();
-})();
+  updateHeaderHeight();
+  new ResizeObserver(updateHeaderHeight).observe(header);
 </script>
-  script>
-  
-  document.querySelector(".hero-about-button").addEventListener("click", function () {
-    const about = document.querySelector(".hero-about");
-    const open = about.classList.toggle("open");
-    this.setAttribute("aria-expanded", String(open));
-  });
-  
+
 </body>
+</html>
 </html>
