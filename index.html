@@ -890,7 +890,7 @@
 .hero-area {
   display: grid;
   place-items: center;
-  min-height: calc(100svh - var(--header-height, 90px) - 90px);
+  min-height: calc(100svh - var(--header-height, 90px) - 75px);
   margin: 0;
   padding: 35px 0;
 }
@@ -909,7 +909,33 @@
 .hero-area .name .line.second {
   margin-left: 0;
 }
-    
+/* Spread the statement across the available page width */
+#statement > p {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 26px);
+  line-height: 1.8;
+  text-align: left;
+  animation: statement-float 7s ease-in-out infinite;
+}
+
+/* Subtle floating movement */
+@keyframes statement-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #statement > p {
+    animation: none;
+  }
+}    
   </style>
 </head>
 
@@ -1085,5 +1111,4 @@
 </script>
 
 </body>
-</html>
 </html>
