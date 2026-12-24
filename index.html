@@ -887,6 +887,29 @@
     animation: none;
   }
 }    
+.hero-area {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--header-height, 90px) - 24px);
+  margin: 0;
+  padding: 35px 0;
+}
+
+.hero-area .hero {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-area .name {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-area .name .line.second {
+  margin-left: 0;
+}
+    
   </style>
 </head>
 
@@ -906,7 +929,6 @@
       </div>
 
   <nav class="top-nav" aria-label="Main navigation">
-  <a href="#about">About</a>
   <a href="#work">Works</a>
   <a href="#statement">Statement</a>
   <a href="#contact">Contact</a>
@@ -914,29 +936,13 @@
     </header>
 
 <div class="hero-area">
-  
-    <section class="hero" id="about">
-
+  <section class="hero" id="about">
     <h1 class="name">
-  <span class="line">NATH<span class="art-a">A</span>NAEL</span>
-  <span class="line second">HE<span class="art-a">A</span>TH</span>
-</h1>
-
-
-    </section>
-
-   <div class="hero-about">
-  <div class="hero-about-panel" id="hero-about-description">
-    <div class="hero-about-panel-inner">
-      <p>I am a current international student at Amherst College, majoring in Economics and Sociology. As a senior, my academic life has largely culminated in the social sciences, though I have been quite creative since I was a child. I would draw characters I watched on TV, and have always had a keen eye for design and aesthetics. It wasn't until my junior year in college, however, that I would take a formal studio course. Since then, I have endeavored to incorporate art practice into my schedule each semester.</p>
-    </div>
-  </div>
-
-  <button class="hero-about-button" type="button"
-          aria-expanded="false" aria-controls="hero-about-description">
-       ABOUT <span aria-hidden="true">▴</span>
-  </button>
-</div><!-- end hero-about -->
+      <span class="line">NATH<span class="art-a">A</span>NAEL</span>
+      <span class="line second">HE<span class="art-a">A</span>TH</span>
+    </h1>
+  </section>
+</div>
 
 </div><!-- end hero-area -->
     
@@ -1053,13 +1059,6 @@
 </footer>
   </div>
 
-<script>
-  
-  document.querySelector(".hero-about-button").addEventListener("click", function () {
-    const about = document.querySelector(".hero-about");
-    const open = about.classList.toggle("open");
-    this.setAttribute("aria-expanded", String(open));
-  });
 </script>
 <script>
 (() => {
@@ -1103,6 +1102,13 @@
   updateControls();
 })();
 </script>
+  script>
+  
+  document.querySelector(".hero-about-button").addEventListener("click", function () {
+    const about = document.querySelector(".hero-about");
+    const open = about.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(open));
+  });
   
 </body>
 </html>
